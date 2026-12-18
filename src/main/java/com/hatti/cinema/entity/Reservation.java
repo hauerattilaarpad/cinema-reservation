@@ -1,6 +1,7 @@
 package com.hatti.cinema.entity;
 
 import com.hatti.cinema.entity.enums.ReservationStatus;
+import com.hatti.cinema.exception.BusinessRuleException;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -57,10 +58,10 @@ public class Reservation {
 
     public void cancel() {
         if (status == ReservationStatus.CANCELLED) {
-            throw new IllegalStateException("Reservation is already cancelled.");
+            throw new BusinessRuleException("Reservation is already cancelled.");
         }
         if (showtime.hasStarted()) {
-            throw new IllegalStateException("Cannot cancel a reservation for a showtime that has already started.");
+            throw new BusinessRuleException("Cannot cancel a reservation for a showtime that has already started.");
         }
         status = ReservationStatus.CANCELLED;
         cancelledAt = LocalDateTime.now();
