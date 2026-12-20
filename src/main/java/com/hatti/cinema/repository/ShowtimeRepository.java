@@ -9,6 +9,7 @@ import java.util.List;
 
 public interface ShowtimeRepository extends JpaRepository<Showtime, Long> {
     boolean existsByMovieIdAndStartTimeAfter(Long movieId, LocalDateTime time);
+
     boolean existsByRoomIdAndStartTimeAfter(Long roomId, LocalDateTime time);
 
     @Query("SELECT COUNT(s) > 0 FROM Showtime s WHERE s.room.id = :roomId AND s.startTime < :end AND s.endTime > :start")

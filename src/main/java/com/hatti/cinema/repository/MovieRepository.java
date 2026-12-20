@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface MovieRepository extends JpaRepository<Movie, Long> {
     List<Movie> findByActiveTrue();
+
+    boolean existsByGenresId(Long genreId);
 }
