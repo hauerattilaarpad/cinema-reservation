@@ -12,6 +12,8 @@ public interface ShowtimeRepository extends JpaRepository<Showtime, Long> {
 
     boolean existsByRoomIdAndStartTimeAfter(Long roomId, LocalDateTime time);
 
+    boolean existsByRoomId(Long roomId);
+
     @Query("SELECT COUNT(s) > 0 FROM Showtime s WHERE s.room.id = :roomId AND s.startTime < :end AND s.endTime > :start")
     boolean existsOverlapping(Long roomId, LocalDateTime start, LocalDateTime end);
 
