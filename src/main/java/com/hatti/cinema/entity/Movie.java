@@ -37,6 +37,7 @@ public class Movie {
 
     @ManyToMany
     @JoinTable(name = "movie_genres", joinColumns = @JoinColumn(name = "movie_id"), inverseJoinColumns = @JoinColumn(name = "genre_id"))
+    @OrderBy("name ASC")
     private Set<Genre> genres = new HashSet<>();
 
     @CreationTimestamp
