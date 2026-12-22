@@ -71,6 +71,21 @@ public class ReservationServiceImpl implements ReservationService {
         }
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponse> findByUser(Long userId) {
+        return reservationMapper.toResponseList(reservationRepository.findByUserIdOrderByCreatedAtDesc(userId));
+    }
+
+    @Override
+    @Transactional
+    public ReservationResponse cancel(Long userId, Long reservationId) {
+        Reservation reservation = reservationRepository.findByIdAndUserId(reservationId, userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Reservation", reservationId));
+        reservation.cancel();
+        return reservationMapper.toResponse(reservation);
+    }
+
     private List<Seat> loadSeats(Set<Long> seatIds, Showtime showtime) {
         List<Seat> seats = seatRepository.findAllById(seatIds).stream()
                 .sorted(Comparator.comparing(Seat::getId))
