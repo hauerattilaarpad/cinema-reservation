@@ -5,6 +5,7 @@ import com.hatti.cinema.dto.showtime.ShowtimeRequest;
 import com.hatti.cinema.dto.showtime.ShowtimeResponse;
 import com.hatti.cinema.service.ShowtimeService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -13,13 +14,10 @@ import java.time.LocalDate;
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/showtimes")
 public class ShowtimeController {
     private final ShowtimeService showtimeService;
-
-    public ShowtimeController(ShowtimeService showtimeService) {
-        this.showtimeService = showtimeService;
-    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

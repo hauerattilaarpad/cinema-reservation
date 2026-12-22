@@ -4,19 +4,17 @@ import com.hatti.cinema.dto.movie.MovieRequest;
 import com.hatti.cinema.dto.movie.MovieResponse;
 import com.hatti.cinema.service.MovieService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/movies")
 public class MovieController {
     private final MovieService movieService;
-
-    public MovieController(MovieService movieService) {
-        this.movieService = movieService;
-    }
 
     @GetMapping("/{id}")
     public MovieResponse findById(@PathVariable Long id) {

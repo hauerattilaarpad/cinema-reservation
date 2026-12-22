@@ -9,6 +9,7 @@ import com.hatti.cinema.mapper.GenreMapper;
 import com.hatti.cinema.repository.GenreRepository;
 import com.hatti.cinema.repository.MovieRepository;
 import com.hatti.cinema.service.GenreService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,16 +17,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class GenreServiceImpl implements GenreService {
     private final GenreRepository genreRepository;
     private final MovieRepository movieRepository;
     private final GenreMapper genreMapper;
-
-    public GenreServiceImpl(GenreRepository genreRepository, MovieRepository movieRepository, GenreMapper genreMapper) {
-        this.genreRepository = genreRepository;
-        this.movieRepository = movieRepository;
-        this.genreMapper = genreMapper;
-    }
 
     @Override
     @Transactional

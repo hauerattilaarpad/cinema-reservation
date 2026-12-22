@@ -9,6 +9,7 @@ import com.hatti.cinema.exception.ResourceNotFoundException;
 import com.hatti.cinema.mapper.ReservationMapper;
 import com.hatti.cinema.repository.*;
 import com.hatti.cinema.service.ReservationService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,6 +20,7 @@ import java.util.List;
 import java.util.Set;
 
 @Service
+@RequiredArgsConstructor
 public class ReservationServiceImpl implements ReservationService {
     private final ReservationRepository reservationRepository;
     private final ReservationSeatRepository reservationSeatRepository;
@@ -26,15 +28,6 @@ public class ReservationServiceImpl implements ReservationService {
     private final SeatRepository seatRepository;
     private final UserRepository userRepository;
     private final ReservationMapper reservationMapper;
-
-    public ReservationServiceImpl(ReservationRepository reservationRepository, ReservationSeatRepository reservationSeatRepository, ShowtimeRepository showtimeRepository, SeatRepository seatRepository, UserRepository userRepository, ReservationMapper reservationMapper) {
-        this.reservationRepository = reservationRepository;
-        this.reservationSeatRepository = reservationSeatRepository;
-        this.showtimeRepository = showtimeRepository;
-        this.seatRepository = seatRepository;
-        this.userRepository = userRepository;
-        this.reservationMapper = reservationMapper;
-    }
 
     @Override
     @Transactional

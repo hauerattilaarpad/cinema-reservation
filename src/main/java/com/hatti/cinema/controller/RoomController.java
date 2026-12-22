@@ -5,19 +5,17 @@ import com.hatti.cinema.dto.room.RoomResponse;
 import com.hatti.cinema.dto.seat.SeatResponse;
 import com.hatti.cinema.service.RoomService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/rooms")
 public class RoomController {
     private final RoomService roomService;
-
-    public RoomController(RoomService roomService) {
-        this.roomService = roomService;
-    }
 
     @GetMapping
     public List<RoomResponse> findAll() {

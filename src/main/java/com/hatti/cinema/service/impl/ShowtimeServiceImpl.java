@@ -11,6 +11,7 @@ import com.hatti.cinema.exception.ResourceNotFoundException;
 import com.hatti.cinema.mapper.ShowtimeMapper;
 import com.hatti.cinema.repository.*;
 import com.hatti.cinema.service.ShowtimeService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +22,7 @@ import java.util.List;
 import java.util.Set;
 
 @Service
+@RequiredArgsConstructor
 public class ShowtimeServiceImpl implements ShowtimeService {
     private static final Duration CLEANING_TIME = Duration.ofMinutes(15);
     private final ShowtimeRepository showtimeRepository;
@@ -30,17 +32,6 @@ public class ShowtimeServiceImpl implements ShowtimeService {
     private final ShowtimeMapper showtimeMapper;
     private final SeatRepository seatRepository;
     private final ReservationSeatRepository reservationSeatRepository;
-
-
-    public ShowtimeServiceImpl(ShowtimeRepository showtimeRepository, MovieRepository movieRepository, RoomRepository roomRepository, ReservationRepository reservationRepository, ShowtimeMapper mapper, SeatRepository seatRepository, ReservationSeatRepository reservationSeatRepository) {
-        this.showtimeRepository = showtimeRepository;
-        this.movieRepository = movieRepository;
-        this.roomRepository = roomRepository;
-        this.reservationRepository = reservationRepository;
-        this.showtimeMapper = mapper;
-        this.seatRepository = seatRepository;
-        this.reservationSeatRepository = reservationSeatRepository;
-    }
 
     @Override
     @Transactional

@@ -12,6 +12,7 @@ import com.hatti.cinema.repository.RoomRepository;
 import com.hatti.cinema.repository.SeatRepository;
 import com.hatti.cinema.repository.ShowtimeRepository;
 import com.hatti.cinema.service.RoomService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,18 +20,12 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class RoomServiceImpl implements RoomService {
     private final RoomRepository roomRepository;
     private final SeatRepository seatRepository;
     private final ShowtimeRepository showtimeRepository;
     private final RoomMapper roomMapper;
-
-    public RoomServiceImpl(RoomRepository roomRepository, SeatRepository seatRepository, ShowtimeRepository showtimeRepository, RoomMapper roomMapper) {
-        this.roomRepository = roomRepository;
-        this.seatRepository = seatRepository;
-        this.showtimeRepository = showtimeRepository;
-        this.roomMapper = roomMapper;
-    }
 
     @Override
     @Transactional

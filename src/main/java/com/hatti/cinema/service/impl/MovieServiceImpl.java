@@ -11,6 +11,7 @@ import com.hatti.cinema.repository.GenreRepository;
 import com.hatti.cinema.repository.MovieRepository;
 import com.hatti.cinema.repository.ShowtimeRepository;
 import com.hatti.cinema.service.MovieService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,19 +22,12 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class MovieServiceImpl implements MovieService {
     private final MovieRepository movieRepository;
     private final GenreRepository genreRepository;
     private final ShowtimeRepository showtimeRepository;
     private final MovieMapper movieMapper;
-
-    public MovieServiceImpl(MovieRepository movieRepository, GenreRepository genreRepository,
-                            ShowtimeRepository showtimeRepository, MovieMapper movieMapper) {
-        this.movieRepository = movieRepository;
-        this.genreRepository = genreRepository;
-        this.showtimeRepository = showtimeRepository;
-        this.movieMapper = movieMapper;
-    }
 
     @Override
     @Transactional

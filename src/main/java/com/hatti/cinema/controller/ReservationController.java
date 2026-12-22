@@ -4,19 +4,17 @@ import com.hatti.cinema.dto.reservation.ReservationRequest;
 import com.hatti.cinema.dto.reservation.ReservationResponse;
 import com.hatti.cinema.service.ReservationService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/reservations")
 public class ReservationController {
     private final ReservationService reservationService;
-
-    public ReservationController(ReservationService reservationService) {
-        this.reservationService = reservationService;
-    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
