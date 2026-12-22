@@ -1,5 +1,6 @@
 package com.hatti.cinema.service.impl;
 
+import com.hatti.cinema.dto.seatAvailability.SeatAvailabilityResponse;
 import com.hatti.cinema.dto.showtime.ShowtimeRequest;
 import com.hatti.cinema.dto.showtime.ShowtimeResponse;
 import com.hatti.cinema.entity.Movie;
@@ -8,10 +9,7 @@ import com.hatti.cinema.entity.Showtime;
 import com.hatti.cinema.exception.ConflictException;
 import com.hatti.cinema.exception.ResourceNotFoundException;
 import com.hatti.cinema.mapper.ShowtimeMapper;
-import com.hatti.cinema.repository.MovieRepository;
-import com.hatti.cinema.repository.ReservationRepository;
-import com.hatti.cinema.repository.RoomRepository;
-import com.hatti.cinema.repository.ShowtimeRepository;
+import com.hatti.cinema.repository.*;
 import com.hatti.cinema.service.ShowtimeService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,6 +18,8 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Set;
+
 @Service
 public class ShowtimeServiceImpl implements ShowtimeService {
     private static final Duration CLEANING_TIME = Duration.ofMinutes(15);
@@ -28,14 +28,18 @@ public class ShowtimeServiceImpl implements ShowtimeService {
     private final RoomRepository roomRepository;
     private final ReservationRepository reservationRepository;
     private final ShowtimeMapper showtimeMapper;
+    private final SeatRepository seatRepository;
+    private final ReservationSeatRepository reservationSeatRepository;
 
 
-    public ShowtimeServiceImpl(ShowtimeRepository showtimeRepository, MovieRepository movieRepository, RoomRepository roomRepository, ReservationRepository reservationRepository, ShowtimeMapper mapper) {
+    public ShowtimeServiceImpl(ShowtimeRepository showtimeRepository, MovieRepository movieRepository, RoomRepository roomRepository, ReservationRepository reservationRepository, ShowtimeMapper mapper, SeatRepository seatRepository, ReservationSeatRepository reservationSeatRepository) {
         this.showtimeRepository = showtimeRepository;
         this.movieRepository = movieRepository;
         this.roomRepository = roomRepository;
         this.reservationRepository = reservationRepository;
         this.showtimeMapper = mapper;
+        this.seatRepository = seatRepository;
+        this.reservationSeatRepository = reservationSeatRepository;
     }
 
     @Override
@@ -92,5 +96,22 @@ public class ShowtimeServiceImpl implements ShowtimeService {
             throw new ConflictException("Showtime has reservations and cannot be deleted.");
         }
         showtimeRepository.deleteById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<SeatAvailabilityResponse> findSeats(Long showtimeId) {
+        Showtime showtime = showtimeRepository.findById(showtimeId)
+                .orElseThrow(() -> new ResourceNotFoundException("Showtime", showtimeId));
+
+        Set<Long> occupiedSeatIds = reservationSeatRepository.findOccupiedSeatIds(showtimeId);
+        return seatRepository.findByRoomIdOrderByRowNumberAscSeatNumberAsc(showtime.getRoom().getId())
+                .stream()
+                .map(seat -> new SeatAvailabilityResponse(
+                        seat.getId(),
+                        seat.getRowNumber(),
+                        seat.getSeatNumber(),
+                        !occupiedSeatIds.contains(seat.getId())
+                )).toList();
     }
 }

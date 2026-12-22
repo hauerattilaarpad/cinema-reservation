@@ -1,5 +1,6 @@
 package com.hatti.cinema.controller;
 
+import com.hatti.cinema.dto.seatAvailability.SeatAvailabilityResponse;
 import com.hatti.cinema.dto.showtime.ShowtimeRequest;
 import com.hatti.cinema.dto.showtime.ShowtimeResponse;
 import com.hatti.cinema.service.ShowtimeService;
@@ -40,6 +41,11 @@ public class ShowtimeController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         showtimeService.delete(id);
+    }
+
+    @GetMapping("/{id}/seats")
+    public List<SeatAvailabilityResponse> findSeats(@PathVariable Long id) {
+        return showtimeService.findSeats(id);
     }
 
 }
