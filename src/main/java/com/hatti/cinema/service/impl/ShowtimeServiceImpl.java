@@ -1,6 +1,6 @@
 package com.hatti.cinema.service.impl;
 
-import com.hatti.cinema.dto.seatAvailability.SeatAvailabilityResponse;
+import com.hatti.cinema.dto.seat.SeatAvailabilityResponse;
 import com.hatti.cinema.dto.showtime.ShowtimeRequest;
 import com.hatti.cinema.dto.showtime.ShowtimeResponse;
 import com.hatti.cinema.entity.Movie;

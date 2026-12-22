@@ -1,4 +1,4 @@
-package com.hatti.cinema.dto.seatAvailability;
+package com.hatti.cinema.dto.seat;
 
 public record SeatAvailabilityResponse(
         Long id,
