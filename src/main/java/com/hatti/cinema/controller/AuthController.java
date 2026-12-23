@@ -1,5 +1,7 @@
 package com.hatti.cinema.controller;
 
+import com.hatti.cinema.dto.auth.LoginRequest;
+import com.hatti.cinema.dto.auth.LoginResponse;
 import com.hatti.cinema.dto.auth.RegisterRequest;
 import com.hatti.cinema.dto.user.UserResponse;
 import com.hatti.cinema.service.AuthService;
@@ -18,5 +20,10 @@ public class AuthController {
     @ResponseStatus(HttpStatus.CREATED)
     public UserResponse register(@Valid @RequestBody RegisterRequest request) {
         return authService.register(request);
+    }
+
+    @PostMapping("/login")
+    public LoginResponse login(@Valid @RequestBody LoginRequest request) {
+        return authService.login(request);
     }
 }
